@@ -27,7 +27,7 @@ const app = express();
 const allowedOrigins = [
   "http://localhost:5173",
   process.env.CLIENT_URL,
-  "https://client-nine-alpha-73.vercel.app",
+  "https://workplace-hrms.vercel.app",
 ].filter(Boolean);
 
 // CORS configuration - must be before API routes
