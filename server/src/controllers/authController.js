@@ -1,15 +1,18 @@
+
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User.js");
 
+// Cookie configuration
 const cookieOptions = () => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
   path: "/",
   maxAge: 8 * 60 * 60 * 1000,
 });
 
+// LOGIN
 const login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -49,7 +52,7 @@ const login = async (req, res) => {
     const token = jwt.sign(
       { id: user._id },
       process.env.JWT_SECRET,
-      { expiresIn: "8h" },
+      { expiresIn: "8h" }
     );
 
     res.cookie("token", token, cookieOptions());
@@ -65,6 +68,8 @@ const login = async (req, res) => {
       },
     });
   } catch (error) {
+    console.error("Login Error:", error);
+
     return res.status(500).json({
       success: false,
       message: "Login failed",
@@ -72,6 +77,7 @@ const login = async (req, res) => {
   }
 };
 
+// GET LOGGED-IN USER
 const getMe = async (req, res) => {
   return res.status(200).json({
     success: true,
@@ -84,11 +90,12 @@ const getMe = async (req, res) => {
   });
 };
 
+// LOGOUT
 const logout = async (req, res) => {
   res.clearCookie("token", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     path: "/",
   });
 
