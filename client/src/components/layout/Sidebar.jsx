@@ -1,4 +1,3 @@
-
 import { NavLink } from 'react-router-dom'
 import {
   LayoutDashboard,
@@ -42,7 +41,7 @@ const employeeMenuItems = [
   { name: 'Settings', path: '/settings', icon: Settings },
 ]
 
-const Sidebar = ({ isOpen, onClose }) => {
+const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
   const { user } = useAuth()
 
   const isEmployee = user?.role === 'EMPLOYEE'
@@ -59,31 +58,33 @@ const Sidebar = ({ isOpen, onClose }) => {
   return (
     <>
       {/* Mobile Overlay */}
-      {isOpen && (
-        <button
-          type="button"
-          aria-label="Close sidebar"
-          onClick={onClose}
-          className="fixed inset-0 z-40 bg-black/50 md:hidden"
-        />
-      )}
+      <div
+        onClick={onClose}
+        className={`
+          fixed inset-0 z-40 bg-black/50 md:hidden
+          ${isOpen ? 'block' : 'hidden'}
+        `}
+        aria-hidden="true"
+      />
 
       {/* Sidebar */}
       <aside
+        id="hrms-sidebar"
+        aria-label="Main navigation"
         className={`
           fixed inset-y-0 left-0 z-50
-          flex h-screen w-72 max-w-[85vw] flex-col
+          flex h-[100dvh] w-72 max-w-[85vw]
+          flex-col overflow-hidden
           bg-slate-900 text-white shadow-xl
-          transition-transform duration-300 ease-in-out
-          md:w-64 md:max-w-none md:translate-x-0
-          ${isOpen ? 'translate-x-0' : '-translate-x-full'}
+          md:visible md:translate-x-0
+          ${isOpen ? 'visible translate-x-0' : 'invisible -translate-x-full'}
         `}
       >
         {/* Logo */}
-        <div className="flex shrink-0 items-center justify-between border-b border-slate-700 px-5 py-6 sm:px-6">
-          <div>
-            <h1 className="text-xl font-bold sm:text-2xl">
-              People<span className="text-blue-400">Work</span>
+        <div className="flex shrink-0 items-center justify-between border-b border-slate-700 px-5 py-5">
+          <div className="min-w-0">
+            <h1 className="text-2xl font-bold">
+              Workplace<span className="text-blue-400">HRMS</span>
             </h1>
 
             <p className="mt-1 text-xs text-slate-400">
@@ -96,16 +97,16 @@ const Sidebar = ({ isOpen, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close menu"
-            className="rounded-lg p-2 text-slate-300 hover:bg-slate-800 md:hidden"
+            aria-label="Close sidebar"
+            className="shrink-0 rounded-lg p-2 text-slate-300 hover:bg-slate-800 hover:text-white md:hidden"
           >
             <X size={22} />
           </button>
         </div>
 
-        {/* Scrollable Navigation */}
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5">
-          <p className="mb-4 px-2 text-xs uppercase tracking-wider text-slate-500">
+        {/* Navigation */}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5">
+          <p className="mb-4 px-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
             {isEmployee ? 'Employee Menu' : 'Main Menu'}
           </p>
 
@@ -117,20 +118,17 @@ const Sidebar = ({ isOpen, onClose }) => {
                 <NavLink
                   key={item.path}
                   to={item.path}
-                  end={
-                    item.path === '/ess' ||
-                    item.path === '/dashboard'
-                  }
+                  end={item.path === '/ess' || item.path === '/dashboard'}
                   onClick={onClose}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 rounded-lg px-4 py-3 transition-colors ${
+                    `flex min-h-11 items-center gap-3 rounded-lg px-4 py-3 ${
                       isActive
                         ? 'bg-blue-600 text-white shadow-md'
                         : 'text-slate-300 hover:bg-slate-800 hover:text-white'
                     }`
                   }
                 >
-                  <Icon size={19} className="shrink-0" />
+                  <Icon size={20} className="shrink-0" />
 
                   <span className="text-sm font-medium">
                     {item.name}
@@ -142,9 +140,9 @@ const Sidebar = ({ isOpen, onClose }) => {
         </div>
 
         {/* Footer */}
-        <div className="shrink-0 border-t border-slate-700 px-6 py-4">
+        <div className="shrink-0 border-t border-slate-700 px-5 py-4">
           <p className="text-xs text-slate-500">
-            PeopleSphere HRMS v1.0
+            Workplace HRMS v1.0
           </p>
         </div>
       </aside>

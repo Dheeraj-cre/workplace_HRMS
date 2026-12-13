@@ -1,4 +1,3 @@
-
 import { Users, UserCheck, UserX, CalendarDays } from 'lucide-react'
 import {
   ResponsiveContainer,
@@ -76,7 +75,7 @@ const employees = [
 const Dashboard = () => {
   return (
     <MainLayout>
-      <div className="mx-auto w-full max-w-[1600px] space-y-6 sm:space-y-8">
+      <div className="mx-auto w-full min-w-0 max-w-[1600px] space-y-6 sm:space-y-8">
 
         {/* Page Heading */}
         <div>
@@ -142,7 +141,7 @@ const Dashboard = () => {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={attendanceData}
-                  margin={{ top: 10, right: 5, left: -20, bottom: 0 }}
+                  margin={{ top: 10, right: 5, left: 0, bottom: 0 }}
                 >
                   <CartesianGrid
                     strokeDasharray="3 3"
@@ -160,10 +159,10 @@ const Dashboard = () => {
                     tick={{ fontSize: 11 }}
                     axisLine={false}
                     tickLine={false}
-                    width={35}
+                    width={30}
                   />
 
-                  <Tooltip />
+                  <Tooltip isAnimationActive={false} />
 
                   <Legend
                     wrapperStyle={{ fontSize: '12px' }}
@@ -175,6 +174,7 @@ const Dashboard = () => {
                     name="Present"
                     radius={[5, 5, 0, 0]}
                     maxBarSize={35}
+                    isAnimationActive={false}
                   />
 
                   <Bar
@@ -183,6 +183,7 @@ const Dashboard = () => {
                     name="Absent"
                     radius={[5, 5, 0, 0]}
                     maxBarSize={35}
+                    isAnimationActive={false}
                   />
                 </BarChart>
               </ResponsiveContainer>
@@ -212,6 +213,7 @@ const Dashboard = () => {
                     outerRadius="65%"
                     innerRadius="35%"
                     paddingAngle={3}
+                    isAnimationActive={false}
                   >
                     {departmentData.map((entry, index) => (
                       <Cell
@@ -221,7 +223,10 @@ const Dashboard = () => {
                     ))}
                   </Pie>
 
-                  <Tooltip formatter={(value) => `${value}%`} />
+                  <Tooltip
+                    formatter={(value) => `${value}%`}
+                    isAnimationActive={false}
+                  />
 
                   <Legend
                     verticalAlign="bottom"
@@ -277,7 +282,7 @@ const Dashboard = () => {
                 {employees.map((employee) => (
                   <tr
                     key={employee.id}
-                    className="border-t border-slate-100 transition hover:bg-slate-50"
+                    className="border-t border-slate-100 hover:bg-slate-50"
                   >
                     <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-600 sm:px-6">
                       {employee.id}
