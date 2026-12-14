@@ -102,7 +102,7 @@ const Login = () => {
             </div>
           </div>
 
-          {/* Illustration / Dashboard Preview */}
+          {/* Dashboard Illustration */}
           <div className="relative mx-auto flex aspect-[1.12/1] w-full max-w-md items-center justify-center">
 
             <div className="absolute h-64 w-64 rounded-full border border-orange-300/50" />
@@ -178,7 +178,7 @@ const Login = () => {
               </div>
             </div>
 
-            {/* Floating status card */}
+            {/* Floating Status Card */}
             <div className="absolute -right-1 top-12 z-20 rounded-xl border border-gray-100 bg-white p-3 shadow-lg">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="text-green-500" size={20} />
@@ -362,6 +362,16 @@ const Login = () => {
             </button>
 
           </form>
+
+          {/* Demo Credentials - Two Lines */}
+          <div className="mt-5 text-center text-xs text-gray-500">
+            <p>
+              Demo ID: <span className="font-semibold text-gray-800">admin@peoplework.com</span>
+            </p>
+            <p className="mt-1">
+              Demo Password: <span className="font-semibold text-gray-800">admin123</span>
+            </p>
+          </div>
 
           {/* Footer */}
           <footer className="mt-9 text-center">
